@@ -1,0 +1,57 @@
+name: Build unsigned launcher
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify repository contains no build outputs or signing keys
+        shell: pwsh
+        run: ./tools/Verify-SourceTree.ps1
+
+      - name: Install .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore RuasolsTavernLauncher.sln
+
+      - name: Publish win-x64
+        shell: pwsh
+        run: |
+          dotnet publish src/RuasolsTavernClient/RuasolsTavernClient.csproj `
+            --configuration Release `
+            --runtime win-x64 `
+            --self-contained true `
+            --output artifacts/win-x64 `
+            -p:PublishSingleFile=true `
+            -p:EnableCompressionInSingleFile=false
+
+      - name: Create SHA-256 file
+        shell: pwsh
+        run: |
+          $exe = "artifacts/win-x64/RuasolsTavern.exe"
+          $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  RuasolsTavern.exe" | Set-Content "artifacts/win-x64/RuasolsTavern.exe.sha256" -Encoding ascii
+
+      - name: Upload unsigned artifact
+        id: upload-unsigned-artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RuasolsTavernLauncher-unsigned-win-x64
+          path: artifacts/win-x64/
+          if-no-files-found: error
