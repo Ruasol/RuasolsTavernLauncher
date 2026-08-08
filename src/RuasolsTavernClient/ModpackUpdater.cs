@@ -612,7 +612,7 @@ namespace RuasolsTavernClient.Services
             return Convert.ToHexString(sha.ComputeHash(fs));
         }
 
-        private static async Task VerifyRemoteSha256Async(string archivePath, CancellationToken ct)
+        private async Task VerifyRemoteSha256Async(string archivePath, CancellationToken ct)
         {
             if (string.IsNullOrWhiteSpace(ClientConfig.ModpackSha256Url))
                 throw new InvalidOperationException("Modpack SHA-256 adresi yapılandırılmamış.");
