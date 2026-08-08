@@ -338,7 +338,7 @@ namespace RuasolsTavernClient.Services
             {
                 await Task.Run(() =>
                 {
-                    using var archive = ArchiveFactory.Open(archivePath);
+                    using var archive = ArchiveFactory.OpenArchive(archivePath);
                     var entries = archive.Entries.Where(e => !e.IsDirectory).ToList();
                     if (entries.Count == 0)
                         throw new InvalidDataException("Arsivin icinde cikarilacak dosya bulunamadi.");
