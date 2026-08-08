@@ -1,25 +1,30 @@
 # Code signing policy
 
-The goal is to use free code signing provided by SignPath.io, with a certificate
-issued to SignPath Foundation, after the project is accepted into the SignPath
-Foundation open-source program.
+Free code signing provided by [SignPath.io](https://signpath.io/),
+certificate by [SignPath Foundation](https://signpath.org/).
 
-## Roles
+## Project roles
 
-Until a GitHub organization/team is created:
+- Committers and reviewers: [Ruasol](https://github.com/Ruasol)
+- Signing approver: [Ruasol](https://github.com/Ruasol)
 
-- Committer and reviewer: project repository owner
-- Signing approver: project repository owner
-
-These role links must be replaced with the final public GitHub profile or team links
-before applying to SignPath Foundation.
+The repository owner is responsible for development, maintenance,
+source-code review and approval of release signing requests.
 
 ## Build provenance
 
-Official binaries must be built from this public repository by GitHub-hosted Actions
-runners. Locally built binaries are development builds and must not be presented as
-official signed releases.
+Official release binaries are built automatically from this public
+repository using GitHub-hosted GitHub Actions runners.
+
+Locally built binaries are development builds and must not be
+represented as official signed releases.
+
+Every release submitted for code signing requires manual approval.
 
 ## Privacy
 
-See [PRIVACY.md](PRIVACY.md).
+See the [Privacy Policy](PRIVACY.md).
+
+## Security
+
+See the [Security Policy](SECURITY.md).
