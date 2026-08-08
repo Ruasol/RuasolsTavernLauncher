@@ -14,18 +14,17 @@ namespace RuasolsTavernClient.Services
         public const string ModpackDownloadUrl =
             "https://ruasolcorporation.com/indir/Ruasol%202.rar";
 
+        // RAR dosyasinin SHA-256 ozeti (64 karakterlik tek satir metin)
+        public const string ModpackSha256Url =
+            "https://ruasolcorporation.com/indir/Ruasol%202.rar.sha256";
+
         // Sunucudaki guncel surum numarasi (tek satir metin, ornek: 1.2.6)
         public const string RemoteVersionUrl =
             "https://ruasolcorporation.com/indir/surum.txt";
 
-        // RAR dosyasinin SHA-256 ozeti. Sunucudaki dosya tek satirda 64 hex
-        // karakter veya "HASH  DOSYA_ADI" biciminde olabilir.
-        public const string ModpackSha256Url =
-            "https://ruasolcorporation.com/indir/Ruasol%202.rar.sha256";
-
         // ---- Launcher (kendi) otomatik guncelleme ----
         // Bu numarayi her yeni launcher surumunde ELLE arttir (ornek: "6.0" -> "7.0").
-        public const string LauncherVersion = "6.0";
+        public const string LauncherVersion = "6.1";
         // Sunucuda tek satirlik guncel launcher surumu (ornek icerik: 7.0)
         public const string LauncherVersionUrl =
             "https://ruasolcorporation.com/indir/launcher_surum.txt";

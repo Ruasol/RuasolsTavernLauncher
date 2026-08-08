@@ -25,9 +25,11 @@ namespace RuasolsTavernClient.Services
         public sealed record Progress(double Percent, string Status);
 
         private const int MaxDownloadAttempts = 4;
+        private const int MaxTextAttempts = 4;
         private const int DownloadBufferSize = 1024 * 1024;
         private const long MinimumArchiveSizeBytes = 5L * 1024L * 1024L;
         private static readonly TimeSpan NoProgressTimeout = TimeSpan.FromSeconds(75);
+        private static readonly TimeSpan SmallRequestTimeout = TimeSpan.FromSeconds(60);
 
         private static string WorkRoot => Path.Combine(ClientConfig.GameRoot, "_rt_work");
         private static string InstallingMarker => Path.Combine(ClientConfig.GameRoot, ".installing");
@@ -92,7 +94,7 @@ namespace RuasolsTavernClient.Services
             Log.Info("Indirme/onarim gerekli. Sebep: " + reason);
             Report(3, ReasonText(reason));
             string? remote = await TryGetRemoteVersionAsync(ct).ConfigureAwait(false);
-            await DownloadAndApplyAsync(remote, ct).ConfigureAwait(false);
+            await DownloadAndApplyAsync(remote, cleanInstall: false, ct: ct).ConfigureAwait(false);
         }
 
         /// <summary>Zorla yeniden indir ve mevcut kurulumun uzerine uygula (onar).</summary>
@@ -100,23 +102,19 @@ namespace RuasolsTavernClient.Services
         {
             Log.Info("Manuel onarim baslatildi.");
             string? remote = await TryGetRemoteVersionAsync(ct).ConfigureAwait(false);
-            await DownloadAndApplyAsync(remote, ct).ConfigureAwait(false);
+            await DownloadAndApplyAsync(remote, cleanInstall: false, ct: ct).ConfigureAwait(false);
         }
 
         /// <summary>Oyun klasorlerini silip tamamen sifirdan kur.</summary>
         public async Task FullCleanInstallAsync(CancellationToken ct = default)
         {
             Log.Info("Tam sifir kurulum baslatildi.");
-            Report(1, "Eski kurulum temizleniyor...");
+            Report(1, "Kurulum paketi hazırlanıyor...");
 
-            foreach (var dir in new[] { "mods", "config", "libraries", "versions" })
-                SafeDeleteDirectory(Path.Combine(ClientConfig.GameRoot, dir));
-
-            TryDelete(ClientConfig.ManifestPath);
-            TryDelete(InstallingMarker);
-
+            // Eski kurulum, yeni paket indirilip SHA-256 ile doğrulanmadan silinmez.
+            // Böylece geçici bir ağ hatası oyuncuyu tamamen kurulumdan mahrum bırakmaz.
             string? remote = await TryGetRemoteVersionAsync(ct).ConfigureAwait(false);
-            await DownloadAndApplyAsync(remote, ct).ConfigureAwait(false);
+            await DownloadAndApplyAsync(remote, cleanInstall: true, ct: ct).ConfigureAwait(false);
         }
 
         /// <summary>Sadece kontrol; indirme yapmaz.</summary>
@@ -124,7 +122,7 @@ namespace RuasolsTavernClient.Services
 
         // ---- Indir + uygula + dogrula ----
 
-        private async Task DownloadAndApplyAsync(string? remoteVersion, CancellationToken ct)
+        private async Task DownloadAndApplyAsync(string? remoteVersion, bool cleanInstall, CancellationToken ct)
         {
             SafeDeleteDirectory(WorkRoot);
             Directory.CreateDirectory(WorkRoot);
@@ -134,23 +132,37 @@ namespace RuasolsTavernClient.Services
 
             try
             {
-                // 1) Indir (gecici .download dosyasina, sonra tasi)
+                // 1) Önce küçük SHA-256 dosyasını al. Hosting geçici olarak cevap
+                // vermiyorsa 800 MB arşivi boşuna indirmemiş oluruz.
+                string expectedSha256 = await FetchRemoteSha256Async(ct).ConfigureAwait(false);
+
+                // 2) Indir (gecici .download dosyasina, sonra tasi)
                 await DownloadFileAsync(ClientConfig.ModpackDownloadUrl, rarPath, ct).ConfigureAwait(false);
 
-                // 2) RAR biçimini ve yayımlanan SHA-256 özetini doğrula.
+                // 3) RAR biçimini ve yayımlanan SHA-256 özetini doğrula.
                 Report(40, "Arşiv doğrulanıyor...");
                 await Task.Run(() => ValidateArchiveFile(rarPath), ct).ConfigureAwait(false);
-                await VerifyRemoteSha256Async(rarPath, ct).ConfigureAwait(false);
+                await VerifyArchiveSha256Async(rarPath, expectedSha256, ct).ConfigureAwait(false);
 
-                // 3) Yarim kurulum isareti koy
-                Directory.CreateDirectory(ClientConfig.GameRoot);
-                File.WriteAllText(InstallingMarker, DateTime.Now.ToString("O"));
-
-                // 4) Gecici klasore cikar
+                // 4) Önce geçici klasöre çıkar. Tam sıfır kurulumda bile mevcut
+                // kurulum ancak yeni paket bütünüyle doğrulanıp açıldıktan sonra silinir.
                 Report(42, "Dosyalar ayıklanıyor...");
                 await ExtractArchiveAsync(rarPath, stageDir, ct).ConfigureAwait(false);
 
-                // 5) Hedefe uygula (degisenleri kopyala, kullanici dosyalarini koru)
+                if (cleanInstall)
+                {
+                    Report(69, "Eski kurulum temizleniyor...");
+                    foreach (var dir in new[] { "mods", "config", "libraries", "versions" })
+                        SafeDeleteDirectory(Path.Combine(ClientConfig.GameRoot, dir));
+                    TryDelete(ClientConfig.ManifestPath);
+                    TryDelete(InstallingMarker);
+                }
+
+                // 5) Yarim kurulum isareti koy
+                Directory.CreateDirectory(ClientConfig.GameRoot);
+                File.WriteAllText(InstallingMarker, DateTime.Now.ToString("O"));
+
+                // 6) Hedefe uygula (degisenleri kopyala, kullanici dosyalarini koru)
                 Report(70, "Dosyalar yerleştiriliyor...");
                 await MergeCopyAsync(stageDir, ClientConfig.GameRoot, ct).ConfigureAwait(false);
 
@@ -195,11 +207,13 @@ namespace RuasolsTavernClient.Services
         {
             try
             {
-                using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
-                client.DefaultRequestHeaders.CacheControl =
-                    new CacheControlHeaderValue { NoCache = true, NoStore = true };
-                string url = BuildCacheBypassUrl(ClientConfig.RemoteVersionUrl);
-                string text = await client.GetStringAsync(url, ct).ConfigureAwait(false);
+                string text = await GetTextWithRetryAsync(
+                    ClientConfig.RemoteVersionUrl,
+                    purpose: "Uzak sürüm",
+                    attempts: 3,
+                    timeout: TimeSpan.FromSeconds(35),
+                    cacheBypass: true,
+                    ct: ct).ConfigureAwait(false);
                 return text.Trim();
             }
             catch (Exception ex)
@@ -612,29 +626,39 @@ namespace RuasolsTavernClient.Services
             return Convert.ToHexString(sha.ComputeHash(fs));
         }
 
-        private async Task VerifyRemoteSha256Async(string archivePath, CancellationToken ct)
+        private async Task<string> FetchRemoteSha256Async(CancellationToken ct)
         {
             if (string.IsNullOrWhiteSpace(ClientConfig.ModpackSha256Url))
                 throw new InvalidOperationException("Modpack SHA-256 adresi yapılandırılmamış.");
 
-            Report(41, "SHA-256 bütünlüğü doğrulanıyor...");
+            Report(4, "Paket bütünlüğü kontrol ediliyor...");
+            Log.Info("Modpack SHA-256 adresi: " + ClientConfig.ModpackSha256Url);
 
-            using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
-            http.DefaultRequestHeaders.CacheControl =
-                new CacheControlHeaderValue { NoCache = true, NoStore = true };
-
-            string text = await http.GetStringAsync(
-                BuildCacheBypassUrl(ClientConfig.ModpackSha256Url), ct).ConfigureAwait(false);
+            string text = await GetTextWithRetryAsync(
+                ClientConfig.ModpackSha256Url,
+                purpose: "Modpack SHA-256",
+                attempts: MaxTextAttempts,
+                timeout: SmallRequestTimeout,
+                cacheBypass: false,
+                ct: ct).ConfigureAwait(false);
 
             Match match = Regex.Match(text, @"(?i)\b[0-9a-f]{64}\b");
             if (!match.Success)
                 throw new InvalidDataException("Sunucudaki modpack SHA-256 dosyası geçersiz.");
 
-            byte[] expected = Convert.FromHexString(match.Value);
+            return match.Value.ToUpperInvariant();
+        }
+
+        private async Task VerifyArchiveSha256Async(
+            string archivePath, string expectedHex, CancellationToken ct)
+        {
+            Report(41, "SHA-256 bütünlüğü doğrulanıyor...");
+
+            byte[] expected = Convert.FromHexString(expectedHex);
             using var sha = SHA256.Create();
             await using var stream = new FileStream(
                 archivePath, FileMode.Open, FileAccess.Read, FileShare.Read,
-                1024 * 1024, FileOptions.Asynchronous | FileOptions.SequentialScan);
+                DownloadBufferSize, FileOptions.Asynchronous | FileOptions.SequentialScan);
             byte[] actual = await sha.ComputeHashAsync(stream, ct).ConfigureAwait(false);
 
             if (!CryptographicOperations.FixedTimeEquals(expected, actual))
@@ -642,6 +666,73 @@ namespace RuasolsTavernClient.Services
                     "Modpack SHA-256 doğrulaması başarısız. Dosya eksik, bozuk veya değiştirilmiş olabilir.");
 
             Log.Info("Modpack SHA-256 dogrulamasi basarili: " + Convert.ToHexString(actual));
+        }
+
+
+        private static async Task<string> GetTextWithRetryAsync(
+            string url,
+            string purpose,
+            int attempts,
+            TimeSpan timeout,
+            bool cacheBypass,
+            CancellationToken ct)
+        {
+            Exception? last = null;
+
+            for (int attempt = 1; attempt <= attempts; attempt++)
+            {
+                ct.ThrowIfCancellationRequested();
+                string requestUrl = cacheBypass ? BuildCacheBypassUrl(url) : url;
+
+                try
+                {
+                    using var handler = new SocketsHttpHandler
+                    {
+                        AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate,
+                        ConnectTimeout = TimeSpan.FromSeconds(30),
+                        PooledConnectionLifetime = TimeSpan.FromMinutes(2)
+                    };
+                    using var http = new HttpClient(handler) { Timeout = Timeout.InfiniteTimeSpan };
+                    http.DefaultRequestHeaders.UserAgent.ParseAdd("RuasolsTavernClient/6.1");
+                    http.DefaultRequestHeaders.CacheControl =
+                        new CacheControlHeaderValue { NoCache = true, NoStore = true, MustRevalidate = true };
+
+                    using var attemptCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                    attemptCts.CancelAfter(timeout);
+                    using var request = new HttpRequestMessage(HttpMethod.Get, requestUrl);
+                    using var response = await http.SendAsync(
+                        request, HttpCompletionOption.ResponseHeadersRead, attemptCts.Token)
+                        .ConfigureAwait(false);
+                    response.EnsureSuccessStatusCode();
+
+                    string body = await response.Content.ReadAsStringAsync(attemptCts.Token)
+                        .ConfigureAwait(false);
+                    if (string.IsNullOrWhiteSpace(body))
+                        throw new InvalidDataException(purpose + " sunucudan boş döndü.");
+
+                    if (attempt > 1)
+                        Log.Info($"{purpose} {attempt}. denemede alindi.");
+                    return body;
+                }
+                catch (OperationCanceledException ex) when (!ct.IsCancellationRequested)
+                {
+                    last = new TimeoutException($"{purpose} isteği {timeout.TotalSeconds:0} saniyede yanıt vermedi.", ex);
+                }
+                catch (Exception ex) when (ex is not OperationCanceledException)
+                {
+                    last = ex;
+                }
+
+                Log.Warn($"{purpose} denemesi {attempt}/{attempts} basarisiz: " +
+                         last!.GetBaseException().Message);
+                if (attempt < attempts)
+                    await Task.Delay(TimeSpan.FromSeconds(Math.Min(12, 2 * attempt)), ct)
+                        .ConfigureAwait(false);
+            }
+
+            throw new HttpRequestException(
+                $"{purpose} {attempts} denemeden sonra alınamadı. Sunucu bağlantısı geçici olarak yavaş veya erişilemez olabilir.",
+                last);
         }
 
         // ---- Dogrulama / yardimcilar ----

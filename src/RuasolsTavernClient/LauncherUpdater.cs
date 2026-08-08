@@ -1,6 +1,9 @@
 using System;
-using System.Net.Http;
 using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace RuasolsTavernClient.Services
@@ -39,16 +42,48 @@ namespace RuasolsTavernClient.Services
 
         private static async Task<string?> FetchRemoteVersionAsync()
         {
-            using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(8) };
-            http.DefaultRequestHeaders.CacheControl =
-                new System.Net.Http.Headers.CacheControlHeaderValue { NoCache = true, NoStore = true };
+            Exception? last = null;
 
-            using var response = await http.GetAsync(ClientConfig.LauncherVersionUrl)
-                .ConfigureAwait(false);
-            if (!response.IsSuccessStatusCode)
-                return null;
+            for (int attempt = 1; attempt <= 3; attempt++)
+            {
+                try
+                {
+                    using var handler = new SocketsHttpHandler
+                    {
+                        AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate,
+                        ConnectTimeout = TimeSpan.FromSeconds(20),
+                        PooledConnectionLifetime = TimeSpan.FromMinutes(2)
+                    };
+                    using var http = new HttpClient(handler) { Timeout = Timeout.InfiniteTimeSpan };
+                    http.DefaultRequestHeaders.UserAgent.ParseAdd("RuasolsTavernClient/6.1");
+                    http.DefaultRequestHeaders.CacheControl =
+                        new CacheControlHeaderValue { NoCache = true, NoStore = true, MustRevalidate = true };
 
-            return (await response.Content.ReadAsStringAsync().ConfigureAwait(false)).Trim();
+                    using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(35));
+                    using var response = await http.GetAsync(
+                        ClientConfig.LauncherVersionUrl,
+                        HttpCompletionOption.ResponseHeadersRead,
+                        timeout.Token).ConfigureAwait(false);
+
+                    response.EnsureSuccessStatusCode();
+                    string body = await response.Content.ReadAsStringAsync(timeout.Token).ConfigureAwait(false);
+                    if (string.IsNullOrWhiteSpace(body))
+                        throw new InvalidOperationException("Launcher surum dosyasi bos dondu.");
+
+                    return body.Trim();
+                }
+                catch (Exception ex)
+                {
+                    last = ex;
+                    Log.Warn($"Launcher surum kontrolu denemesi {attempt}/3 basarisiz: " +
+                             ex.GetBaseException().Message);
+                    if (attempt < 3)
+                        await Task.Delay(TimeSpan.FromSeconds(2 * attempt)).ConfigureAwait(false);
+                }
+            }
+
+            throw new HttpRequestException(
+                "Launcher surum kontrolu uc denemeden sonra basarisiz oldu.", last);
         }
 
         /// <summary>Numeric comparison: 7.0 > 6.0 and 1.2.10 > 1.2.9.</summary>
