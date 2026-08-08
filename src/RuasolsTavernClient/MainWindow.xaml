@@ -1,0 +1,838 @@
+<Window x:Class="RuasolsTavernClient.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ruasol's Tavern Launcher"
+        Width="1280" Height="800" MinWidth="1120" MinHeight="700"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize"
+        Background="#06070C"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType"
+        FontFamily="Segoe UI">
+
+    <Window.Triggers>
+        <EventTrigger RoutedEvent="Window.Loaded">
+            <BeginStoryboard>
+                <Storyboard>
+                    <!-- ============ LEGENDARY INTRO ============ -->
+                    <!-- forge spark -->
+                    <DoubleAnimation Storyboard.TargetName="IntroSpark" Storyboard.TargetProperty="Opacity"
+                                     From="0" To="1" BeginTime="0:0:0.15" Duration="0:0:0.35"/>
+                    <DoubleAnimation Storyboard.TargetName="IntroSparkScale" Storyboard.TargetProperty="ScaleX"
+                                     From="0.2" To="1" BeginTime="0:0:0.15" Duration="0:0:0.5">
+                        <DoubleAnimation.EasingFunction><BackEase EasingMode="EaseOut" Amplitude="0.6"/></DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="IntroSparkScale" Storyboard.TargetProperty="ScaleY"
+                                     From="0.2" To="1" BeginTime="0:0:0.15" Duration="0:0:0.5">
+                        <DoubleAnimation.EasingFunction><BackEase EasingMode="EaseOut" Amplitude="0.6"/></DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+
+                    <!-- burst ring -->
+                    <DoubleAnimation Storyboard.TargetName="IntroBurstScale" Storyboard.TargetProperty="ScaleX"
+                                     From="0.1" To="2.4" BeginTime="0:0:0.45" Duration="0:0:0.9">
+                        <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="IntroBurstScale" Storyboard.TargetProperty="ScaleY"
+                                     From="0.1" To="2.4" BeginTime="0:0:0.45" Duration="0:0:0.9">
+                        <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="IntroBurst" Storyboard.TargetProperty="Opacity"
+                                     From="0.9" To="0" BeginTime="0:0:0.45" Duration="0:0:0.9"/>
+
+                    <!-- dragon rises -->
+                    <DoubleAnimation Storyboard.TargetName="IntroDragon" Storyboard.TargetProperty="Opacity"
+                                     From="0" To="1" BeginTime="0:0:0.5" Duration="0:0:0.6"/>
+                    <DoubleAnimation Storyboard.TargetName="IntroDragonScale" Storyboard.TargetProperty="ScaleX"
+                                     From="0.82" To="1" BeginTime="0:0:0.5" Duration="0:0:1.25">
+                        <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="IntroDragonScale" Storyboard.TargetProperty="ScaleY"
+                                     From="0.82" To="1" BeginTime="0:0:0.5" Duration="0:0:1.25">
+                        <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="IntroDragonMove" Storyboard.TargetProperty="Y"
+                                     From="46" To="0" BeginTime="0:0:0.5" Duration="0:0:1.25">
+                        <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+
+                    <!-- title forges in -->
+                    <DoubleAnimation Storyboard.TargetName="IntroLogo" Storyboard.TargetProperty="Opacity"
+                                     From="0" To="1" BeginTime="0:0:1.05" Duration="0:0:0.55"/>
+                    <DoubleAnimation Storyboard.TargetName="IntroLogoScale" Storyboard.TargetProperty="ScaleX"
+                                     From="0.9" To="1" BeginTime="0:0:1.05" Duration="0:0:0.7">
+                        <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="IntroLogoScale" Storyboard.TargetProperty="ScaleY"
+                                     From="0.9" To="1" BeginTime="0:0:1.05" Duration="0:0:0.7">
+                        <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <!-- shine sweep over title -->
+                    <DoubleAnimation Storyboard.TargetName="IntroShineMove" Storyboard.TargetProperty="X"
+                                     From="-260" To="360" BeginTime="0:0:1.35" Duration="0:0:0.85">
+                        <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+
+                    <!-- subtitle -->
+                    <DoubleAnimation Storyboard.TargetName="IntroSub" Storyboard.TargetProperty="Opacity"
+                                     From="0" To="1" BeginTime="0:0:1.45" Duration="0:0:0.6"/>
+
+                    <!-- shockwave -->
+                    <DoubleAnimation Storyboard.TargetName="IntroShockScale" Storyboard.TargetProperty="ScaleX"
+                                     From="0.2" To="3.2" BeginTime="0:0:1.55" Duration="0:0:1.1">
+                        <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="IntroShockScale" Storyboard.TargetProperty="ScaleY"
+                                     From="0.2" To="3.2" BeginTime="0:0:1.55" Duration="0:0:1.1">
+                        <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="IntroShock" Storyboard.TargetProperty="Opacity"
+                                     From="0.55" To="0" BeginTime="0:0:1.55" Duration="0:0:1.1"/>
+
+                    <!-- overlay dissolves, gate opens -->
+                    <DoubleAnimation Storyboard.TargetName="IntroOverlay" Storyboard.TargetProperty="Opacity"
+                                     From="1" To="0" BeginTime="0:0:2.35" Duration="0:0:0.7"/>
+
+                    <!-- ============ SHELL REVEAL ============ -->
+                    <DoubleAnimation Storyboard.TargetName="MainShell" Storyboard.TargetProperty="Opacity"
+                                     From="0" To="1" BeginTime="0:0:2.15" Duration="0:0:0.7"/>
+                    <DoubleAnimation Storyboard.TargetName="MainShellMove" Storyboard.TargetProperty="Y"
+                                     From="26" To="0" BeginTime="0:0:2.15" Duration="0:0:0.75">
+                        <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+
+                    <!-- ============ AMBIENT LOOPS ============ -->
+                    <DoubleAnimation Storyboard.TargetName="PortalGlow" Storyboard.TargetProperty="Opacity"
+                                     From="0.32" To="0.7" Duration="0:0:3.4" AutoReverse="True" RepeatBehavior="Forever"/>
+                    <DoubleAnimation Storyboard.TargetName="PortalGlowScale" Storyboard.TargetProperty="ScaleX"
+                                     From="1" To="1.08" Duration="0:0:4.2" AutoReverse="True" RepeatBehavior="Forever"/>
+                    <DoubleAnimation Storyboard.TargetName="PortalGlowScale" Storyboard.TargetProperty="ScaleY"
+                                     From="1" To="1.08" Duration="0:0:4.2" AutoReverse="True" RepeatBehavior="Forever"/>
+
+                    <DoubleAnimation Storyboard.TargetName="LightRayRotate" Storyboard.TargetProperty="Angle"
+                                     From="0" To="360" Duration="0:1:28" RepeatBehavior="Forever"/>
+
+                    <DoubleAnimation Storyboard.TargetName="Fog1Move" Storyboard.TargetProperty="X"
+                                     From="-70" To="70" Duration="0:0:26" AutoReverse="True" RepeatBehavior="Forever"/>
+                    <DoubleAnimation Storyboard.TargetName="Fog2Move" Storyboard.TargetProperty="X"
+                                     From="60" To="-60" Duration="0:0:34" AutoReverse="True" RepeatBehavior="Forever"/>
+
+                    <DoubleAnimation Storyboard.TargetName="HeroDragonFloat" Storyboard.TargetProperty="Y"
+                                     From="0" To="-10" Duration="0:0:3.4" AutoReverse="True" RepeatBehavior="Forever"/>
+                    <DoubleAnimation Storyboard.TargetName="HeroDragonGlow" Storyboard.TargetProperty="Opacity"
+                                     From="0.14" To="0.30" Duration="0:0:2.6" AutoReverse="True" RepeatBehavior="Forever"/>
+
+                    <DoubleAnimation Storyboard.TargetName="PlayPulse" Storyboard.TargetProperty="Opacity"
+                                     From="0.18" To="0.70" Duration="0:0:1.7" AutoReverse="True" RepeatBehavior="Forever"/>
+
+                    <DoubleAnimation Storyboard.TargetName="OnlineDot" Storyboard.TargetProperty="Opacity"
+                                     From="0.55" To="1.0" Duration="0:0:1.5" AutoReverse="True" RepeatBehavior="Forever"/>
+
+                    <!-- ember field -->
+                    <DoubleAnimation Storyboard.TargetName="EmbT1" Storyboard.TargetProperty="Y" From="0" To="-574" BeginTime="0:0:4.3" Duration="0:0:11.3" RepeatBehavior="Forever"/>
+                    <DoubleAnimation Storyboard.TargetName="EmbT1" Storyboard.TargetProperty="X" From="-16" To="16" BeginTime="0:0:4.3" Duration="0:0:4.4" AutoReverse="True" RepeatBehavior="Forever"><DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+                    <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Emb1" Storyboard.TargetProperty="Opacity" BeginTime="0:0:4.3" RepeatBehavior="Forever">
+                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0"/>
+                        <LinearDoubleKeyFrame Value="0.74" KeyTime="0:0:2.0"/>
+                        <LinearDoubleKeyFrame Value="0.44" KeyTime="0:0:7.9"/>
+                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:11.3"/>
+                    </DoubleAnimationUsingKeyFrames>
+                    <DoubleAnimation Storyboard.TargetName="EmbT2" Storyboard.TargetProperty="Y" From="0" To="-361" BeginTime="0:0:8.4" Duration="0:0:7.6" RepeatBehavior="Forever"/>
+                    <DoubleAnimation Storyboard.TargetName="EmbT2" Storyboard.TargetProperty="X" From="-23" To="23" BeginTime="0:0:8.4" Duration="0:0:4.6" AutoReverse="True" RepeatBehavior="Forever"><DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+                    <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Emb2" Storyboard.TargetProperty="Opacity" BeginTime="0:0:8.4" RepeatBehavior="Forever">
+                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0"/>
+                        <LinearDoubleKeyFrame Value="0.87" KeyTime="0:0:1.4"/>
+                        <LinearDoubleKeyFrame Value="0.52" KeyTime="0:0:5.3"/>
+                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:7.6"/>
+                    </DoubleAnimationUsingKeyFrames>
+                    <DoubleAnimation Storyboard.TargetName="EmbT3" Storyboard.TargetProperty="Y" From="0" To="-568" BeginTime="0:0:0.3" Duration="0:0:11.2" RepeatBehavior="Forever"/>
+                    <DoubleAnimation Storyboard.TargetName="EmbT3" Storyboard.TargetProperty="X" From="-20" To="20" BeginTime="0:0:0.3" Duration="0:0:5.2" AutoReverse="True" RepeatBehavior="Forever"><DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+                    <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Emb3" Storyboard.TargetProperty="Opacity" BeginTime="0:0:0.3" RepeatBehavior="Forever">
+                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0"/>
+                        <LinearDoubleKeyFrame Value="0.83" KeyTime="0:0:2.0"/>
+                        <LinearDoubleKeyFrame Value="0.5" KeyTime="0:0:7.8"/>
+                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:11.2"/>
+                    </DoubleAnimationUsingKeyFrames>
+                    <DoubleAnimation Storyboard.TargetName="EmbT4" Storyboard.TargetProperty="Y" From="0" To="-405" BeginTime="0:0:8.4" Duration="0:0:8.2" RepeatBehavior="Forever"/>
+                    <DoubleAnimation Storyboard.TargetName="EmbT4" Storyboard.TargetProperty="X" From="-24" To="24" BeginTime="0:0:8.4" Duration="0:0:4.7" AutoReverse="True" RepeatBehavior="Forever"><DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+                    <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Emb4" Storyboard.TargetProperty="Opacity" BeginTime="0:0:8.4" RepeatBehavior="Forever">
+                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0"/>
+                        <LinearDoubleKeyFrame Value="0.84" KeyTime="0:0:1.5"/>
+                        <LinearDoubleKeyFrame Value="0.5" KeyTime="0:0:5.7"/>
+                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:8.2"/>
+                    </DoubleAnimationUsingKeyFrames>
+                    <DoubleAnimation Storyboard.TargetName="EmbT5" Storyboard.TargetProperty="Y" From="0" To="-379" BeginTime="0:0:7.4" Duration="0:0:10.3" RepeatBehavior="Forever"/>
+                    <DoubleAnimation Storyboard.TargetName="EmbT5" Storyboard.TargetProperty="X" From="-12" To="12" BeginTime="0:0:7.4" Duration="0:0:4.3" AutoReverse="True" RepeatBehavior="Forever"><DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+                    <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Emb5" Storyboard.TargetProperty="Opacity" BeginTime="0:0:7.4" RepeatBehavior="Forever">
+                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0"/>
+                        <LinearDoubleKeyFrame Value="0.63" KeyTime="0:0:1.9"/>
+                        <LinearDoubleKeyFrame Value="0.38" KeyTime="0:0:7.2"/>
+                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:10.3"/>
+                    </DoubleAnimationUsingKeyFrames>
+                    <DoubleAnimation Storyboard.TargetName="EmbT6" Storyboard.TargetProperty="Y" From="0" To="-558" BeginTime="0:0:8.3" Duration="0:0:8.7" RepeatBehavior="Forever"/>
+                    <DoubleAnimation Storyboard.TargetName="EmbT6" Storyboard.TargetProperty="X" From="-27" To="27" BeginTime="0:0:8.3" Duration="0:0:4.3" AutoReverse="True" RepeatBehavior="Forever"><DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+                    <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Emb6" Storyboard.TargetProperty="Opacity" BeginTime="0:0:8.3" RepeatBehavior="Forever">
+                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0"/>
+                        <LinearDoubleKeyFrame Value="0.7" KeyTime="0:0:1.6"/>
+                        <LinearDoubleKeyFrame Value="0.42" KeyTime="0:0:6.1"/>
+                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:8.7"/>
+                    </DoubleAnimationUsingKeyFrames>
+                    <DoubleAnimation Storyboard.TargetName="EmbT7" Storyboard.TargetProperty="Y" From="0" To="-608" BeginTime="0:0:0.2" Duration="0:0:9.8" RepeatBehavior="Forever"/>
+                    <DoubleAnimation Storyboard.TargetName="EmbT7" Storyboard.TargetProperty="X" From="-12" To="12" BeginTime="0:0:0.2" Duration="0:0:5.6" AutoReverse="True" RepeatBehavior="Forever"><DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+                    <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Emb7" Storyboard.TargetProperty="Opacity" BeginTime="0:0:0.2" RepeatBehavior="Forever">
+                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0"/>
+                        <LinearDoubleKeyFrame Value="0.84" KeyTime="0:0:1.8"/>
+                        <LinearDoubleKeyFrame Value="0.5" KeyTime="0:0:6.9"/>
+                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:9.8"/>
+                    </DoubleAnimationUsingKeyFrames>
+                    <DoubleAnimation Storyboard.TargetName="EmbT8" Storyboard.TargetProperty="Y" From="0" To="-473" BeginTime="0:0:2.9" Duration="0:0:10.9" RepeatBehavior="Forever"/>
+                    <DoubleAnimation Storyboard.TargetName="EmbT8" Storyboard.TargetProperty="X" From="-29" To="29" BeginTime="0:0:2.9" Duration="0:0:6.4" AutoReverse="True" RepeatBehavior="Forever"><DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+                    <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Emb8" Storyboard.TargetProperty="Opacity" BeginTime="0:0:2.9" RepeatBehavior="Forever">
+                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0"/>
+                        <LinearDoubleKeyFrame Value="0.82" KeyTime="0:0:2.0"/>
+                        <LinearDoubleKeyFrame Value="0.49" KeyTime="0:0:7.6"/>
+                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:10.9"/>
+                    </DoubleAnimationUsingKeyFrames>
+                    <DoubleAnimation Storyboard.TargetName="EmbT9" Storyboard.TargetProperty="Y" From="0" To="-516" BeginTime="0:0:1.5" Duration="0:0:9.0" RepeatBehavior="Forever"/>
+                    <DoubleAnimation Storyboard.TargetName="EmbT9" Storyboard.TargetProperty="X" From="-15" To="15" BeginTime="0:0:1.5" Duration="0:0:3.8" AutoReverse="True" RepeatBehavior="Forever"><DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+                    <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Emb9" Storyboard.TargetProperty="Opacity" BeginTime="0:0:1.5" RepeatBehavior="Forever">
+                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0"/>
+                        <LinearDoubleKeyFrame Value="0.7" KeyTime="0:0:1.6"/>
+                        <LinearDoubleKeyFrame Value="0.42" KeyTime="0:0:6.3"/>
+                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:9.0"/>
+                    </DoubleAnimationUsingKeyFrames>
+                    <DoubleAnimation Storyboard.TargetName="EmbT10" Storyboard.TargetProperty="Y" From="0" To="-443" BeginTime="0:0:5.3" Duration="0:0:13.3" RepeatBehavior="Forever"/>
+                    <DoubleAnimation Storyboard.TargetName="EmbT10" Storyboard.TargetProperty="X" From="-21" To="21" BeginTime="0:0:5.3" Duration="0:0:6.4" AutoReverse="True" RepeatBehavior="Forever"><DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+                    <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Emb10" Storyboard.TargetProperty="Opacity" BeginTime="0:0:5.3" RepeatBehavior="Forever">
+                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0"/>
+                        <LinearDoubleKeyFrame Value="0.7" KeyTime="0:0:2.4"/>
+                        <LinearDoubleKeyFrame Value="0.42" KeyTime="0:0:9.3"/>
+                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:13.3"/>
+                    </DoubleAnimationUsingKeyFrames>
+                    <DoubleAnimation Storyboard.TargetName="EmbT11" Storyboard.TargetProperty="Y" From="0" To="-395" BeginTime="0:0:3.7" Duration="0:0:10.1" RepeatBehavior="Forever"/>
+                    <DoubleAnimation Storyboard.TargetName="EmbT11" Storyboard.TargetProperty="X" From="-33" To="33" BeginTime="0:0:3.7" Duration="0:0:4.8" AutoReverse="True" RepeatBehavior="Forever"><DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+                    <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Emb11" Storyboard.TargetProperty="Opacity" BeginTime="0:0:3.7" RepeatBehavior="Forever">
+                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:0"/>
+                        <LinearDoubleKeyFrame Value="0.88" KeyTime="0:0:1.8"/>
+                        <LinearDoubleKeyFrame Value="0.53" KeyTime="0:0:7.1"/>
+                        <LinearDoubleKeyFrame Value="0" KeyTime="0:0:10.1"/>
+                    </DoubleAnimationUsingKeyFrames>
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+    </Window.Triggers>
+
+    <Grid ClipToBounds="True">
+
+        <!-- =========================================================
+             CINEMATIC ANIMATED BACKGROUND
+             ========================================================= -->
+        <Grid>
+            <!-- painted scene -->
+            <Image Source="pack://application:,,,/bg_scene.png" Stretch="UniformToFill"
+                   RenderOptions.BitmapScalingMode="HighQuality"/>
+
+            <!-- slow rotating god-rays from the horizon -->
+            <Grid Opacity="0.16" IsHitTestVisible="False" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,-260">
+                <Rectangle Width="1500" Height="1500" RenderTransformOrigin="0.5,0.5">
+                    <Rectangle.RenderTransform><RotateTransform x:Name="LightRayRotate"/></Rectangle.RenderTransform>
+                    <Rectangle.Fill>
+                        <RadialGradientBrush GradientOrigin="0.5,0.5" Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+                            <GradientStop Color="#00000000" Offset="0.15"/>
+                            <GradientStop Color="#22FFD98A" Offset="0.5"/>
+                            <GradientStop Color="#00000000" Offset="0.5"/>
+                            <GradientStop Color="#20FFD98A" Offset="0.7"/>
+                            <GradientStop Color="#00000000" Offset="0.7"/>
+                        </RadialGradientBrush>
+                    </Rectangle.Fill>
+                </Rectangle>
+            </Grid>
+
+            <!-- pulsing portal glow -->
+            <Ellipse x:Name="PortalGlow" Width="760" Height="440" Fill="#33FFC96A"
+                     HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,40" Opacity="0.4"
+                     RenderTransformOrigin="0.5,0.5" IsHitTestVisible="False">
+                <Ellipse.RenderTransform><ScaleTransform x:Name="PortalGlowScale"/></Ellipse.RenderTransform>
+                <Ellipse.Effect><BlurEffect Radius="90"/></Ellipse.Effect>
+            </Ellipse>
+
+            <!-- drifting fog layers -->
+            <Image Source="pack://application:,,,/fog.png" Stretch="Fill" Height="320" Opacity="0.5"
+                   VerticalAlignment="Bottom" Margin="-120,0,-120,-30" IsHitTestVisible="False"
+                   RenderOptions.BitmapScalingMode="HighQuality">
+                <Image.RenderTransform><TranslateTransform x:Name="Fog1Move"/></Image.RenderTransform>
+            </Image>
+            <Image Source="pack://application:,,,/fog.png" Stretch="Fill" Height="260" Opacity="0.38"
+                   VerticalAlignment="Bottom" Margin="-160,0,-160,60" IsHitTestVisible="False"
+                   RenderOptions.BitmapScalingMode="HighQuality">
+                <Image.RenderTransform><TranslateTransform x:Name="Fog2Move"/></Image.RenderTransform>
+            </Image>
+
+            <!-- rising embers -->
+            <Canvas x:Name="EmberField" IsHitTestVisible="False">
+                <Ellipse x:Name="Emb1" Canvas.Left="397" Canvas.Top="644" Width="5" Height="5" Fill="#FFD07A" Opacity="0">
+                    <Ellipse.RenderTransform><TranslateTransform x:Name="EmbT1"/></Ellipse.RenderTransform>
+                    <Ellipse.Effect><DropShadowEffect BlurRadius="6" ShadowDepth="0" Opacity="0.9" Color="#FFD07A"/></Ellipse.Effect>
+                </Ellipse>
+                <Ellipse x:Name="Emb2" Canvas.Left="1094" Canvas.Top="700" Width="2" Height="2" Fill="#FFD07A" Opacity="0">
+                    <Ellipse.RenderTransform><TranslateTransform x:Name="EmbT2"/></Ellipse.RenderTransform>
+                    <Ellipse.Effect><DropShadowEffect BlurRadius="6" ShadowDepth="0" Opacity="0.9" Color="#FFD07A"/></Ellipse.Effect>
+                </Ellipse>
+                <Ellipse x:Name="Emb3" Canvas.Left="536" Canvas.Top="451" Width="3" Height="3" Fill="#F5B85C" Opacity="0">
+                    <Ellipse.RenderTransform><TranslateTransform x:Name="EmbT3"/></Ellipse.RenderTransform>
+                    <Ellipse.Effect><DropShadowEffect BlurRadius="6" ShadowDepth="0" Opacity="0.9" Color="#F5B85C"/></Ellipse.Effect>
+                </Ellipse>
+                <Ellipse x:Name="Emb4" Canvas.Left="107" Canvas.Top="509" Width="5" Height="5" Fill="#FFF0C8" Opacity="0">
+                    <Ellipse.RenderTransform><TranslateTransform x:Name="EmbT4"/></Ellipse.RenderTransform>
+                    <Ellipse.Effect><DropShadowEffect BlurRadius="6" ShadowDepth="0" Opacity="0.9" Color="#FFF0C8"/></Ellipse.Effect>
+                </Ellipse>
+                <Ellipse x:Name="Emb5" Canvas.Left="1052" Canvas.Top="507" Width="2" Height="2" Fill="#FFE6A8" Opacity="0">
+                    <Ellipse.RenderTransform><TranslateTransform x:Name="EmbT5"/></Ellipse.RenderTransform>
+                    <Ellipse.Effect><DropShadowEffect BlurRadius="6" ShadowDepth="0" Opacity="0.9" Color="#FFE6A8"/></Ellipse.Effect>
+                </Ellipse>
+                <Ellipse x:Name="Emb6" Canvas.Left="310" Canvas.Top="716" Width="3" Height="3" Fill="#FFF0C8" Opacity="0">
+                    <Ellipse.RenderTransform><TranslateTransform x:Name="EmbT6"/></Ellipse.RenderTransform>
+                    <Ellipse.Effect><DropShadowEffect BlurRadius="6" ShadowDepth="0" Opacity="0.9" Color="#FFF0C8"/></Ellipse.Effect>
+                </Ellipse>
+                <Ellipse x:Name="Emb7" Canvas.Left="1086" Canvas.Top="627" Width="3" Height="3" Fill="#FFF0C8" Opacity="0">
+                    <Ellipse.RenderTransform><TranslateTransform x:Name="EmbT7"/></Ellipse.RenderTransform>
+                    <Ellipse.Effect><DropShadowEffect BlurRadius="6" ShadowDepth="0" Opacity="0.9" Color="#FFF0C8"/></Ellipse.Effect>
+                </Ellipse>
+                <Ellipse x:Name="Emb8" Canvas.Left="65" Canvas.Top="681" Width="2" Height="2" Fill="#F5B85C" Opacity="0">
+                    <Ellipse.RenderTransform><TranslateTransform x:Name="EmbT8"/></Ellipse.RenderTransform>
+                    <Ellipse.Effect><DropShadowEffect BlurRadius="6" ShadowDepth="0" Opacity="0.9" Color="#F5B85C"/></Ellipse.Effect>
+                </Ellipse>
+                <Ellipse x:Name="Emb9" Canvas.Left="740" Canvas.Top="607" Width="4" Height="4" Fill="#FFE6A8" Opacity="0">
+                    <Ellipse.RenderTransform><TranslateTransform x:Name="EmbT9"/></Ellipse.RenderTransform>
+                    <Ellipse.Effect><DropShadowEffect BlurRadius="6" ShadowDepth="0" Opacity="0.9" Color="#FFE6A8"/></Ellipse.Effect>
+                </Ellipse>
+                <Ellipse x:Name="Emb10" Canvas.Left="1124" Canvas.Top="553" Width="3" Height="3" Fill="#FFD07A" Opacity="0">
+                    <Ellipse.RenderTransform><TranslateTransform x:Name="EmbT10"/></Ellipse.RenderTransform>
+                    <Ellipse.Effect><DropShadowEffect BlurRadius="6" ShadowDepth="0" Opacity="0.9" Color="#FFD07A"/></Ellipse.Effect>
+                </Ellipse>
+                <Ellipse x:Name="Emb11" Canvas.Left="563" Canvas.Top="513" Width="4" Height="4" Fill="#FFE6A8" Opacity="0">
+                    <Ellipse.RenderTransform><TranslateTransform x:Name="EmbT11"/></Ellipse.RenderTransform>
+                    <Ellipse.Effect><DropShadowEffect BlurRadius="6" ShadowDepth="0" Opacity="0.9" Color="#FFE6A8"/></Ellipse.Effect>
+                </Ellipse>
+            </Canvas>
+
+            <!-- global vignette + top scrim for legibility -->
+            <Rectangle IsHitTestVisible="False">
+                <Rectangle.Fill>
+                    <RadialGradientBrush Center="0.5,0.42" GradientOrigin="0.5,0.42" RadiusX="0.85" RadiusY="0.8">
+                        <GradientStop Color="#00000000" Offset="0.45"/>
+                        <GradientStop Color="#66000000" Offset="0.85"/>
+                        <GradientStop Color="#B3000000" Offset="1"/>
+                    </RadialGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <Rectangle Height="150" VerticalAlignment="Top" IsHitTestVisible="False">
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#99060409" Offset="0"/>
+                        <GradientStop Color="#00060409" Offset="1"/>
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+        </Grid>
+
+        <!-- =========================================================
+             MAIN SHELL
+             ========================================================= -->
+        <Grid x:Name="MainShell" Opacity="0" Margin="24">
+            <Grid.RenderTransform><TranslateTransform x:Name="MainShellMove"/></Grid.RenderTransform>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="278"/>
+                <ColumnDefinition Width="24"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ============ SIDEBAR ============ -->
+            <Border Grid.Column="0" CornerRadius="22" BorderBrush="{StaticResource PanelBorderSoft}" BorderThickness="1"
+                    Background="{StaticResource SidebarFill}" Effect="{StaticResource ShadowDeep}">
+                <Grid Margin="22,24,22,22">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Margin="2,4,0,24">
+                        <Image x:Name="LogoImage" Source="pack://application:,,,/minecraft_title.png" Width="212" Height="80"
+                               Stretch="Uniform" HorizontalAlignment="Left" RenderOptions.BitmapScalingMode="HighQuality">
+                            <Image.Effect><DropShadowEffect BlurRadius="18" ShadowDepth="0" Opacity="0.6" Color="#F0C464"/></Image.Effect>
+                        </Image>
+                        <TextBlock x:Name="LogoFallback" Text="RUASOL'S TAVERN" Visibility="Collapsed"
+                                   Foreground="{StaticResource GoldBright}" FontFamily="Georgia" FontWeight="Bold" FontSize="20"/>
+                    </StackPanel>
+
+                    <Border Grid.Row="1" Style="{StaticResource SmallBadge}" Padding="15" Margin="0,0,0,22">
+                        <StackPanel>
+                            <TextBlock Text="DİYAR KAPISI" Style="{StaticResource Eyebrow}"/>
+                            <TextBlock Text="play.ruasolstavern.com" Foreground="{StaticResource Text}" FontFamily="Segoe UI Semibold" FontSize="13.5" Margin="0,10,0,9"/>
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse x:Name="OnlineDot" Width="8" Height="8" Fill="{StaticResource Success}" VerticalAlignment="Center">
+                                    <Ellipse.Effect><DropShadowEffect BlurRadius="8" ShadowDepth="0" Opacity="0.9" Color="#68E39A"/></Ellipse.Effect>
+                                </Ellipse>
+                                <TextBlock Text="Giriş sistemi çevrimiçi" Foreground="{StaticResource Faint}" FontSize="12" Margin="9,0,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Grid.Row="2">
+                        <TextBlock Text="MENÜ" Style="{StaticResource Eyebrow}" Margin="4,0,0,12"/>
+                        <RadioButton x:Name="NavHome" Style="{StaticResource SidebarButton}" IsChecked="True" Click="NavHome_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Width="18" Height="18" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
+                                      Data="M12 2 L22 11 L19 11 L19 21 L14 21 L14 14 L10 14 L10 21 L5 21 L5 11 L2 11 Z"/>
+                                <TextBlock Text="Diyar Kapısı" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="NavSettings" Style="{StaticResource SidebarButton}" Click="NavSettings_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Width="18" Height="18" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
+                                      Data="M12 8 A4 4 0 1 0 12 16 A4 4 0 1 0 12 8 Z M11 1 L13 1 L13.6 3.6 L15.6 4.4 L17.8 3 L19.2 4.4 L17.8 6.6 L18.6 8.6 L21 9.2 L21 11.2 L18.6 11.8 L17.8 13.8 L19.2 16 L17.8 17.4 L15.6 16 L13.6 16.8 L13 19.4 L11 19.4 L10.4 16.8 L8.4 16 L6.2 17.4 L4.8 16 L6.2 13.8 L5.4 11.8 L3 11.2 L3 9.2 L5.4 8.6 L6.2 6.6 L4.8 4.4 L6.2 3 L8.4 4.4 L10.4 3.6 Z"/>
+                                <TextBlock Text="Ayarlar" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="NavRepair" Style="{StaticResource SidebarButton}" Click="NavRepair_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Width="18" Height="18" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
+                                      Data="M14.7 6.3 A4.5 4.5 0 0 0 8.5 11.5 L3 17 L5 19 L10.5 13.5 A4.5 4.5 0 0 0 15.7 7.3 L13 10 L11 9.5 L10.5 7.5 Z"/>
+                                <TextBlock Text="Onarım Masası" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="NavLogs" Style="{StaticResource SidebarButton}" Click="NavLogs_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Width="18" Height="18" Stretch="Uniform" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
+                                      Data="M5 3 L15 3 L19 7 L19 21 L5 21 Z M14 3 L14 8 L19 8 M8 12 L16 12 M8 15 L16 15 M8 18 L13 18"/>
+                                <TextBlock Text="Kayıt Defteri" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+                    </StackPanel>
+
+                    <Border Grid.Row="3" Style="{StaticResource SmallBadge}" Padding="15" Margin="0,18,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Ruasol's Tavern Launcher" Foreground="{StaticResource Gold}" FontFamily="Georgia" FontWeight="Bold" FontSize="13.2"/>
+                            <TextBlock Text="Forge 1.16.5 • 36.2.39" Foreground="{StaticResource Faint}" FontSize="12" Margin="0,6,0,0"/>
+                            <TextBlock Text="Ruasol tarafından sevgiyle yapıldı." Foreground="{StaticResource Muted}" FontSize="11.5" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- ============ CONTENT ============ -->
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- HEADER -->
+                <Grid Grid.Row="0" Margin="2,2,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Ruasol's Tavern" Foreground="{StaticResource GoldPale}" FontFamily="Georgia" FontWeight="Bold" FontSize="30">
+                            <TextBlock.Effect><DropShadowEffect BlurRadius="14" ShadowDepth="0" Opacity="0.4" Color="#F0C464"/></TextBlock.Effect>
+                        </TextBlock>
+                        <TextBlock Text="Ejderlerin gölgesinde açılan resmî diyar kapısı." Foreground="{StaticResource Faint}" FontSize="13" Margin="1,5,0,0"/>
+                    </StackPanel>
+                    <Border Grid.Column="1" Style="{StaticResource StatusBadge}" Padding="16,10" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="8" Height="8" Fill="{StaticResource GoldBright}" VerticalAlignment="Center" Margin="0,0,9,0"/>
+                            <TextBlock x:Name="VersionText" Text="Modpack sürümü: hazırlanıyor" Foreground="{StaticResource GoldBright}" FontSize="12.5" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- ============ HOME ============ -->
+                <Grid x:Name="PageHome" Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="320"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- hero card -->
+                    <Border Grid.Column="0" Style="{StaticResource GlassCard}" Padding="30" VerticalAlignment="Stretch">
+                        <Grid ClipToBounds="True">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <Ellipse x:Name="HeroDragonGlow" Grid.RowSpan="4" Width="360" Height="360" Fill="#1FF0C464"
+                                     HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,26,34" IsHitTestVisible="False">
+                                <Ellipse.Effect><BlurEffect Radius="72"/></Ellipse.Effect>
+                            </Ellipse>
+                            <Image Grid.RowSpan="4" Source="pack://application:,,,/dragon.png" Width="392" Stretch="Uniform"
+                                   HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,20,24" Opacity="0.30"
+                                   RenderOptions.BitmapScalingMode="HighQuality" IsHitTestVisible="False">
+                                <Image.RenderTransform><TranslateTransform x:Name="HeroDragonFloat"/></Image.RenderTransform>
+                                <Image.Effect><DropShadowEffect BlurRadius="24" ShadowDepth="0" Opacity="0.4" Color="#F0C464"/></Image.Effect>
+                            </Image>
+                            <Rectangle Grid.RowSpan="4" IsHitTestVisible="False">
+                                <Rectangle.Fill>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Color="#00120B12" Offset="0"/>
+                                        <GradientStop Color="#33120B12" Offset="0.5"/>
+                                        <GradientStop Color="#AA0D0912" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Rectangle.Fill>
+                            </Rectangle>
+
+                            <StackPanel Grid.Row="0" MaxWidth="600" HorizontalAlignment="Left">
+                                <TextBlock Text="◆ DİYARLARA GİRİŞ" Style="{StaticResource Eyebrow}"/>
+                                <TextBlock Text="Macera Kapısını Aç" Style="{StaticResource H1}" FontSize="38" Margin="0,10,0,0"/>
+                                <TextBlock Text="Adını yaz, kılıcını kuşan ve Ruasol's Tavern diyarına adım at. Modpack otomatik doğrulanır, gerisini kapı halleder."
+                                           Style="{StaticResource Body}" Foreground="{StaticResource Faint}" Margin="0,10,0,0"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="1" Margin="0,32,0,0" MaxWidth="470" HorizontalAlignment="Left">
+                                <TextBlock Text="MACERANDA GÖRÜNECEK AD" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="NickBox" Style="{StaticResource MedievalTextBox}" Height="62" FontSize="20"/>
+                                <TextBlock Text="Bu ad oyunda ve sunucuda görünecek karakter adındır." Foreground="{StaticResource Muted}" FontSize="11.7" Margin="2,8,0,0"/>
+                            </StackPanel>
+
+                            <TextBlock x:Name="AccountStatusText" Grid.Row="2" Text="Kapı yalnızca cesurlara açılır — hazır olduğunda OYNA'ya bas."
+                                       Foreground="{StaticResource Faint}" FontSize="12.8" Margin="0,18,0,20" MaxWidth="580" HorizontalAlignment="Left"/>
+
+                            <StackPanel Grid.Row="3" VerticalAlignment="Top" MaxWidth="580" HorizontalAlignment="Left">
+                                <Grid HorizontalAlignment="Left">
+                                    <Border x:Name="PlayPulse" Width="380" Height="98" CornerRadius="20" Background="#4DFFCE6B"
+                                            IsHitTestVisible="False" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <Border.Effect><BlurEffect Radius="40"/></Border.Effect>
+                                    </Border>
+                                    <Button x:Name="PlayButton" Content="⚔  OYNA" Style="{StaticResource MedievalButton}"
+                                            Height="98" MinWidth="380" Padding="56,0" FontSize="34" FontFamily="Georgia"
+                                            FontWeight="Bold" HorizontalAlignment="Left" Click="PlayButton_Click"/>
+                                </Grid>
+
+                                <!-- Premium (Microsoft) girişi kaldırıldı. Kod-behind ile derleme uyumu için
+                                     ilgili ögeler görünmez/etkisiz olarak tutulur; istenirse tamamen silinebilir. -->
+                                <Grid Visibility="Collapsed" Height="0" IsHitTestVisible="False">
+                                    <StackPanel>
+                                        <Button x:Name="PremiumButton" Content="Microsoft ile Giriş" Style="{StaticResource SecondaryButton}" Click="PremiumButton_Click"/>
+                                        <Border x:Name="DeviceCodePanel" Visibility="Collapsed" Style="{StaticResource SmallBadge}" Padding="18">
+                                            <StackPanel>
+                                                <TextBlock x:Name="DeviceVerifyText" Foreground="{StaticResource GoldBright}" FontSize="12" TextWrapping="Wrap"/>
+                                                <TextBlock x:Name="DeviceCodeText" Foreground="{StaticResource Text}" FontFamily="Consolas" FontSize="24" FontWeight="Bold" Margin="0,5,0,0"/>
+                                                <Button x:Name="CopyCodeButton" Content="Kopyala" Style="{StaticResource SecondaryButton}" Click="CopyCodeButton_Click"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Border x:Name="MissingPanel" Visibility="Collapsed" Margin="0,16,0,0" CornerRadius="14"
+                                        Background="#40331211" BorderBrush="{StaticResource DangerBorder}" BorderThickness="1" Padding="18">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="140"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="Eksik Dosyalar Algılandı" Foreground="{StaticResource Error}" FontFamily="Georgia" FontWeight="Bold" FontSize="17"/>
+                                            <TextBlock x:Name="MissingList" Foreground="#F3C8C5" FontSize="12.5" TextWrapping="Wrap" Margin="0,8,0,0" MaxHeight="92"/>
+                                        </StackPanel>
+                                        <Button x:Name="RepairFromHomeButton" Grid.Column="1" Content="Onar" Style="{StaticResource DangerButton}" Height="42" VerticalAlignment="Center" Click="RepairFromHomeButton_Click"/>
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- side column -->
+                    <Grid Grid.Column="2">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="16"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0" Style="{StaticResource CardPanel}" Padding="20">
+                            <StackPanel>
+                                <TextBlock Text="Başlatma Durumu" Style="{StaticResource H2}" FontSize="18"/>
+                                <TextBlock x:Name="StatusText" Text="Oyun ortamı beklemede." Foreground="{StaticResource Text}" FontSize="13.2" Margin="0,10,0,14" TextWrapping="Wrap" MinHeight="42"/>
+                                <ProgressBar x:Name="ProgressBar" Style="{StaticResource MedievalProgressBar}" Height="16" Minimum="0" Maximum="100" Value="0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Row="2" Style="{StaticResource CardPanel}" Padding="20">
+                            <StackPanel>
+                                <TextBlock Text="Performans Profili" Style="{StaticResource H2}" FontSize="18"/>
+                                <TextBlock Text="8 GB minimum • 10 GB önerilen • 12 GB yüksek" Style="{StaticResource Body}" Foreground="{StaticResource GoldPale}" FontSize="12.6" Margin="0,10,0,0"/>
+                                <TextBlock Text="Ayarlar sekmesinden RAM miktarı, çözünürlük ve Java yolu değiştirilebilir." Style="{StaticResource Body}" Foreground="{StaticResource Faint}" FontSize="12.2" Margin="0,8,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Row="3" Style="{StaticResource CardPanel}" Padding="20" Margin="0,16,0,0" VerticalAlignment="Stretch">
+                            <StackPanel>
+                                <TextBlock Text="Diyar Notu" Style="{StaticResource H2}" FontSize="18"/>
+                                <TextBlock Text="&quot;Kapı yalnızca cesurlara açılır. Kılıcını kuşan, ateş başında bir yer seni bekliyor.&quot;"
+                                           Style="{StaticResource Body}" Foreground="{StaticResource Faint}" FontSize="12.6" FontStyle="Italic" Margin="0,10,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Grid>
+
+                <!-- ============ SETTINGS ============ -->
+                <Grid x:Name="PageSettings" Grid.Row="1" Visibility="Collapsed">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Margin="0,0,10,0">
+                            <StackPanel Margin="0,0,0,18">
+                                <TextBlock Text="Ayarlar" Style="{StaticResource H1}"/>
+                                <TextBlock Text="RAM, Java, çözünürlük ve başlatma tercihleri." Style="{StaticResource Body}" Foreground="{StaticResource Faint}" Margin="0,6,0,0"/>
+                            </StackPanel>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="18"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Border Style="{StaticResource CardPanel}">
+                                    <StackPanel>
+                                        <TextBlock Text="RAM Profili" Style="{StaticResource H2}"/>
+                                        <TextBlock Text="Modpack ağır olduğu için minimum 8 GB önerilir; varsayılan 10 GB." Style="{StaticResource Body}" Foreground="{StaticResource Faint}" FontSize="12.5" Margin="0,8,0,14"/>
+                                        <TextBlock Text="Profil" Style="{StaticResource FieldLabel}"/>
+                                        <ComboBox x:Name="RamPresetCombo" Style="{StaticResource MedievalComboBox}" SelectionChanged="RamPresetCombo_SelectionChanged">
+                                            <ComboBoxItem Content="8 GB — Minimum" Style="{StaticResource MedievalComboItem}"/>
+                                            <ComboBoxItem Content="10 GB — Önerilen" Style="{StaticResource MedievalComboItem}"/>
+                                            <ComboBoxItem Content="12 GB — Yüksek" Style="{StaticResource MedievalComboItem}"/>
+                                            <ComboBoxItem Content="Özel" Style="{StaticResource MedievalComboItem}"/>
+                                        </ComboBox>
+                                        <Grid Margin="0,14,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="12"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="Başlangıç RAM (MB)" Style="{StaticResource FieldLabel}"/>
+                                                <TextBox x:Name="MinRamBox" Style="{StaticResource MedievalTextBox}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2">
+                                                <TextBlock Text="Maksimum RAM (MB)" Style="{StaticResource FieldLabel}"/>
+                                                <TextBox x:Name="MaxRamBox" Style="{StaticResource MedievalTextBox}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Column="2" Style="{StaticResource CardPanel}">
+                                    <StackPanel>
+                                        <TextBlock Text="Ekran ve Başlatma" Style="{StaticResource H2}"/>
+                                        <TextBlock Text="Pencere boyutu, tam ekran ve launcher davranışı." Style="{StaticResource Body}" Foreground="{StaticResource Faint}" FontSize="12.5" Margin="0,8,0,14"/>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="12"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="Genişlik" Style="{StaticResource FieldLabel}"/>
+                                                <TextBox x:Name="ResWidthBox" Style="{StaticResource MedievalTextBox}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2">
+                                                <TextBlock Text="Yükseklik" Style="{StaticResource FieldLabel}"/>
+                                                <TextBox x:Name="ResHeightBox" Style="{StaticResource MedievalTextBox}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <CheckBox x:Name="FullscreenCheck" Content="Tam ekran başlat" Style="{StaticResource MedievalCheck}"/>
+                                        <CheckBox x:Name="HideLauncherCheck" Content="Oyun açılınca launcher'ı küçült" Style="{StaticResource MedievalCheck}"/>
+                                        <CheckBox x:Name="DebugCheck" Content="Ayrıntılı kayıt modu" Style="{StaticResource MedievalCheck}"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+
+                            <Border Style="{StaticResource CardPanel}" Margin="0,18,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="Java Yolu" Style="{StaticResource H2}"/>
+                                    <TextBlock Text="Boş bırakılırsa launcher mevcut Java seçimini kullanır." Style="{StaticResource Body}" Foreground="{StaticResource Faint}" FontSize="12.5" Margin="0,8,0,14"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="116"/>
+                                            <ColumnDefinition Width="116"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="JavaPathBox" Style="{StaticResource MedievalTextBox}" Grid.Column="0"/>
+                                        <Button Content="Gözat" Style="{StaticResource SecondaryButton}" Grid.Column="1" Margin="12,0,0,0" Click="BrowseJava_Click"/>
+                                        <Button Content="Temizle" Style="{StaticResource SecondaryButton}" Grid.Column="2" Margin="12,0,0,0" Click="ClearJava_Click"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,18,0,6">
+                                <Button Content="Ayarları Kaydet" Style="{StaticResource MedievalButton}" Width="190" Click="SaveSettings_Click"/>
+                                <Button Content="Varsayılanlara Dön" Style="{StaticResource SecondaryButton}" Width="170" Margin="12,0,0,0" Click="ResetSettings_Click"/>
+                                <TextBlock x:Name="SettingsSavedText" Foreground="{StaticResource Success}" FontSize="12.5" Margin="16,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+
+                <!-- ============ REPAIR ============ -->
+                <Grid x:Name="PageRepair" Grid.Row="1" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0" Margin="0,0,0,18">
+                        <TextBlock Text="Onarım Masası" Style="{StaticResource H1}"/>
+                        <TextBlock Text="Modpack bütünlüğü, eksik dosya taraması ve temiz kurulum araçları." Style="{StaticResource Body}" Foreground="{StaticResource Faint}" Margin="0,6,0,0"/>
+                    </StackPanel>
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="330"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Style="{StaticResource CardPanel}" Margin="0,0,16,0">
+                            <StackPanel>
+                                <TextBlock Text="Bakım İşlemleri" Style="{StaticResource H2}"/>
+                                <TextBlock Text="Oyuncuya dosya taşıtmadan kurulum bütünlüğünü doğrular ve gerektiğinde yeniden hazırlar." Style="{StaticResource Body}" Foreground="{StaticResource Faint}" FontSize="12.5" Margin="0,8,0,16"/>
+                                <WrapPanel>
+                                    <Button Content="Eksik Dosyaları Tara" Style="{StaticResource SecondaryButton}" Width="200" Margin="0,0,12,12" Click="CheckFiles_Click"/>
+                                    <Button Content="Modpack'i Onar" Style="{StaticResource MedievalButton}" Width="170" Margin="0,0,12,12" Click="Repair_Click"/>
+                                    <Button Content="Kurulum Klasörü" Style="{StaticResource SecondaryButton}" Width="170" Margin="0,0,12,12" Click="OpenInstallFolder_Click"/>
+                                    <Button Content="Log Klasörü" Style="{StaticResource SecondaryButton}" Width="140" Margin="0,0,12,12" Click="OpenLogFolder_Click"/>
+                                    <Button Content="Crash Reports" Style="{StaticResource SecondaryButton}" Width="150" Margin="0,0,12,12" Click="OpenCrashReports_Click"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="1" CornerRadius="16" Padding="20" Background="#40331211" BorderBrush="{StaticResource DangerBorder}" BorderThickness="1" Effect="{StaticResource WineGlow}">
+                            <StackPanel>
+                                <TextBlock Text="Temiz Kurulum" Foreground="{StaticResource Error}" FontFamily="Georgia" FontSize="18" FontWeight="Bold"/>
+                                <TextBlock Text="Tüm oyun dosyalarını silip modpack'i sıfırdan hazırlar. Sadece ciddi bozulmalarda kullan." Style="{StaticResource Body}" Foreground="#E7B8B3" FontSize="12.5" Margin="0,9,0,16"/>
+                                <Button Content="Sıfırdan Kur" Style="{StaticResource DangerButton}" Height="44" Click="CleanInstall_Click"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                    <Border Grid.Row="2" Style="{StaticResource CardPanel}" Margin="0,18,0,0" Padding="6">
+                        <Border CornerRadius="12" Background="#0A0807" BorderBrush="{StaticResource PanelBorderSoft}" BorderThickness="1" Padding="12">
+                            <TextBox x:Name="RepairOutput" Background="Transparent" Foreground="{StaticResource Text}" BorderThickness="0" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="12.5"/>
+                        </Border>
+                    </Border>
+                </Grid>
+
+                <!-- ============ LOGS ============ -->
+                <Grid x:Name="PageLogs" Grid.Row="1" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0" Margin="0,0,0,18">
+                        <TextBlock Text="Kayıt Defteri" Style="{StaticResource H1}"/>
+                        <TextBlock Text="Launcher kayıtları, latest.log ve crash report dosyalarına hızlı erişim." Style="{StaticResource Body}" Foreground="{StaticResource Faint}" Margin="0,6,0,0"/>
+                    </StackPanel>
+                    <WrapPanel Grid.Row="1" Margin="0,0,0,8">
+                        <Button Content="Yenile" Style="{StaticResource SecondaryButton}" Width="120" Margin="0,0,12,12" Click="RefreshLog_Click"/>
+                        <Button Content="latest.log Aç" Style="{StaticResource SecondaryButton}" Width="150" Margin="0,0,12,12" Click="OpenLatestLog_Click"/>
+                        <Button Content="Crash Reports" Style="{StaticResource SecondaryButton}" Width="150" Margin="0,0,12,12" Click="OpenCrashReports_Click"/>
+                        <Button Content="Logu Kopyala" Style="{StaticResource MedievalButton}" Width="150" Margin="0,0,12,12" Click="CopyLog_Click"/>
+                    </WrapPanel>
+                    <Border Grid.Row="2" Style="{StaticResource CardPanel}" Padding="6">
+                        <Border CornerRadius="12" Background="#08070A" BorderBrush="{StaticResource PanelBorderSoft}" BorderThickness="1" Padding="12">
+                            <TextBox x:Name="LogTextBox" Background="Transparent" Foreground="#D9C69A" BorderThickness="0" IsReadOnly="True" TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="12.5"/>
+                        </Border>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <!-- =========================================================
+             LEGENDARY STARTUP CINEMATIC
+             ========================================================= -->
+        <Grid x:Name="IntroOverlay" IsHitTestVisible="False" Opacity="1">
+            <Grid.Background>
+                <RadialGradientBrush Center="0.5,0.46" GradientOrigin="0.5,0.46" RadiusX="0.95" RadiusY="0.9">
+                    <GradientStop Color="#1A0F08" Offset="0"/>
+                    <GradientStop Color="#08060B" Offset="0.55"/>
+                    <GradientStop Color="#000000" Offset="1"/>
+                </RadialGradientBrush>
+            </Grid.Background>
+
+            <!-- shockwave ring -->
+            <Ellipse x:Name="IntroShock" Width="360" Height="360" Stroke="#66FFD98A" StrokeThickness="2" Opacity="0"
+                     HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                <Ellipse.RenderTransform><ScaleTransform x:Name="IntroShockScale" ScaleX="0.2" ScaleY="0.2"/></Ellipse.RenderTransform>
+            </Ellipse>
+
+            <!-- burst ring -->
+            <Ellipse x:Name="IntroBurst" Width="300" Height="300" Opacity="0"
+                     HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-30,0,0" RenderTransformOrigin="0.5,0.5">
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#00FFD98A" Offset="0.55"/>
+                        <GradientStop Color="#66FFD98A" Offset="0.8"/>
+                        <GradientStop Color="#00FFD98A" Offset="1"/>
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+                <Ellipse.RenderTransform><ScaleTransform x:Name="IntroBurstScale" ScaleX="0.1" ScaleY="0.1"/></Ellipse.RenderTransform>
+            </Ellipse>
+
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-10,0,20">
+                <Grid HorizontalAlignment="Center">
+                    <!-- forge spark -->
+                    <Ellipse x:Name="IntroSpark" Width="26" Height="26" Opacity="0" RenderTransformOrigin="0.5,0.5" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,150,0,0">
+                        <Ellipse.Fill>
+                            <RadialGradientBrush>
+                                <GradientStop Color="#FFFFFFFF" Offset="0"/>
+                                <GradientStop Color="#FFFFD98A" Offset="0.4"/>
+                                <GradientStop Color="#00FFD98A" Offset="1"/>
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                        <Ellipse.RenderTransform><ScaleTransform x:Name="IntroSparkScale" ScaleX="0.2" ScaleY="0.2"/></Ellipse.RenderTransform>
+                        <Ellipse.Effect><DropShadowEffect BlurRadius="30" ShadowDepth="0" Opacity="1" Color="#FFD98A"/></Ellipse.Effect>
+                    </Ellipse>
+
+                    <Image x:Name="IntroDragon" Source="pack://application:,,,/dragon.png" Width="620" Stretch="Uniform" Opacity="0"
+                           RenderTransformOrigin="0.5,0.6" RenderOptions.BitmapScalingMode="HighQuality">
+                        <Image.RenderTransform>
+                            <TransformGroup>
+                                <ScaleTransform x:Name="IntroDragonScale" ScaleX="0.82" ScaleY="0.82"/>
+                                <TranslateTransform x:Name="IntroDragonMove" Y="46"/>
+                            </TransformGroup>
+                        </Image.RenderTransform>
+                        <Image.Effect><DropShadowEffect BlurRadius="42" ShadowDepth="0" Opacity="0.9" Color="#F0C464"/></Image.Effect>
+                    </Image>
+                </Grid>
+
+                <!-- title with shine sweep -->
+                <Grid ClipToBounds="True" Width="360" Height="104" Margin="0,-6,0,0" HorizontalAlignment="Center">
+                    <Image x:Name="IntroLogo" Source="pack://application:,,,/minecraft_title.png" Stretch="Uniform" Opacity="0"
+                           RenderTransformOrigin="0.5,0.5" RenderOptions.BitmapScalingMode="HighQuality">
+                        <Image.RenderTransform><ScaleTransform x:Name="IntroLogoScale" ScaleX="0.9" ScaleY="0.9"/></Image.RenderTransform>
+                        <Image.Effect><DropShadowEffect BlurRadius="24" ShadowDepth="0" Opacity="0.75" Color="#F0C464"/></Image.Effect>
+                    </Image>
+                    <Border Width="70" HorizontalAlignment="Left" RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform>
+                            <TransformGroup>
+                                <SkewTransform AngleX="-20"/>
+                                <TranslateTransform x:Name="IntroShineMove" X="-260"/>
+                            </TransformGroup>
+                        </Border.RenderTransform>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="#00FFFFFF" Offset="0"/>
+                                <GradientStop Color="#55FFFFFF" Offset="0.5"/>
+                                <GradientStop Color="#00FFFFFF" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                </Grid>
+
+                <TextBlock x:Name="IntroSub" Text="D İ Y A R   K A P I S I   A Ç I L I Y O R" Opacity="0"
+                           Foreground="{StaticResource GoldPale}" FontFamily="Segoe UI Semibold" FontSize="13" HorizontalAlignment="Center" Margin="0,14,0,0"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
